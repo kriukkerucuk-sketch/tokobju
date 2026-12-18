@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Toko Baju - Toko WACJC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  font-family: Arial;
+  margin: 0;
+  background: #f2f2f2;
+}
+.header{
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.header p{
+  font-size: 13px;
+  color: #ccc;
+}
+.menu{
+  background: #333;
+  text-align: center;
+  padding: 10px;
+}
+.menu a{
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 13px;
+}
+.judul{
+  text-align: center;
+  padding: 10px;
+}
+.wrap{
+  padding: 10px;
+}
+.kotak{
+  background: white;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.kotak img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.harga{
+  color: red;
+  font-weight: bold;
+}
+button{
+  background: black;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+}
+.keranjang{
+  background: white;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+.footer{
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2>TOKO WAJC</h2>
+  <p>Oversize | Thrift | Hijab | Kaos Band</p>
+</div>
+
+<div class="menu">
+  <a href="#">Beranda</a>
+  <a href="#">Semua</a>
+  <a href="#">Thrift</a>
+  <a href="#">Kontak</a>
+</div>
+
+<div class="judul">
+  <h3>Barang Baru Minggu Ini</h3>
+  <p>Pilih baju, klik beli, langsung ke WA</p>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. OVERSIZE -->
+  <div class="kotak">
+    <img src="kaosputih.jpg">
+    <p><b>Kaos Oversize Putih</b></p>
+    <p>Size: M / L / XL - Bahan adem</p>
+    <p class="harga">Rp 65.000</p>
+    <button onclick="beli('Kaos Oversize Putih')">+ Keranjang</button>
+  </div>
+
+  <!-- 2. THRIFT -->
+  <div class="kotak">
+    <img src="bunga.jpg">
+    <p><b>Kemeja Thrift Vintage</b></p>
+    <p>Size: L - Kondisi 9/10, cuma 1 pcs</p>
+    <p class="harga">Rp 45.000</p>
+    <button onclick="beli('Kemeja Thrift Vintage')">+ Keranjang</button>
+  </div>
+
+  <!-- 3. HOODIE -->
+  <div class="kotak">
+    <img src="hodie.jpg">
+    <p><b>Hoodie Hitam Polos</b></p>
+    <p>Size: M / L - Bahan tebal</p>
+    <p class="harga">Rp 120.000</p>
+    <button onclick="beli('Hoodie Hitam Polos')">+ Keranjang</button>
+  </div>
+
+  <!-- 4. HIJAB / DAILY -->
+  <div class="kotak">
+    <img src="pasmina.jpg">
+    <p><b>Pashmina Ceruty Hitam</b></p>
+    <p>Warna: Hitam / Coklat / Abu - Adem</p>
+    <p class="harga">Rp 35.000</p>
+    <button onclick="beli('Pashmina Ceruty Hitam')">+ Keranjang</button>
+  </div>
+
+  <!-- 5. KAOS BAND -->
+  <div class="kotak">
+    <img src="kaoshitam.jpg">
+    <p><b>Kaos Band Vintage</b></p>
+    <p>Size: L / XL - Sablon awet</p>
+    <p class="harga">Rp 85.000</p>
+    <button onclick="beli('Kaos Band Vintage')">+ Keranjang</button>
+  </div>
+
+  <!-- 6. CELANA -->
+  <div class="kotak">
+    <img src=celana.jpg">
+    <p><b>Celana Cargo Coklat</b></p>
+    <p>Size: 28 - 32 - Banyak kantong</p>
+    <p class="harga">Rp 110.000</p>
+    <button onclick="beli('Celana Cargo Coklat')">+ Keranjang</button>
+  </div>
+
+</div>
+
+<div class="keranjang">
+  <p><b>Keranjang: <span id="jumlah">0</span> barang</b></p>
+  <p id="list">Belum ada barang</p>
+  <button style="background: green;" onclick="checkout()">Checkout ke WA</button>
+</div>
+
+<div class="footer">
+  <p>IG : @toko_WAJCC | WA : 0881026943820</p>
+  <p>Dibuat oleh : [Najwa] - X RPL 2</p>
+</div>
+
+<script>
+// buat keranjang, simpel aja
+let listBelanja = [];
+
+function beli(nama){
+  listBelanja.push(nama);
+  document.getElementById('jumlah').innerText = listBelanja.length;
+  document.getElementById('list').innerText = listBelanja.join(', ');
+  alert(nama + ' masuk keranjang');
+}
+
+function checkout(){
+  if(listBelanja.length == 0){
+    alert('Keranjang masih kosong');
+    return;
+  }
+  let pesan = 'Halo kak, saya mau pesan: ' + listBelanja.join(', ');
+  window.open(' https://wa.me/62881026943820?s=t' + encodeURIComponent(pesan));
+}
+</script>
+
+</body>
+</html>
